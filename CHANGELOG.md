@@ -100,3 +100,24 @@
   The effect depends on the `request` object, not on the city text, so typing does not fetch and
   searching the same city twice still does.
 - **TODO:** Search UI, saved list with per-item refetch, Error Boundary.
+
+## 2026-12-11 — Search UI: layout, loading and error states
+
+- **Did:** Added `SearchBar` (controlled city input + `UnitsSelect` next to the Search button),
+  `WeatherCard`, `SearchResult` (hint / loading / error / result) and `Dashboard`, which connects them
+  to `useWeatherSearch`; `App` is now the page shell. Styles are plain CSS in `src/App.css`.
+  Integration tests in `src/App.test.tsx` drive the real UI with `userEvent` against the mocked
+  network.
+- **Options considered:** How to split the UI — one large `App`, or small presentational components
+  fed by one stateful container. Where the form state lives — inside `SearchBar` (only the submitted
+  value leaves it), or lifted to the parent.
+- **Decision & justification:** Declined by student — handed the choice to the AI. AI's provisional
+  pick: a stateful `Dashboard` plus presentational components; the city text and the units stay local
+  to `SearchBar`, because nothing else needs them until the form is submitted. Student's own
+  justification still owed.
+- **Concepts explained:** A controlled input takes its `value` from state and reports edits through
+  `onChange`, so React state is the single source of truth. The results area renders exactly one of
+  four states, so "loading" and "error" can never show together. `<output>` has the implicit `status`
+  role and `role="alert"` announces errors to screen readers — and both give the tests stable,
+  user-facing queries.
+- **TODO:** Saved list, persistence wiring, Error Boundary.
