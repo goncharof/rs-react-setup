@@ -201,3 +201,22 @@
   from the domain root, which fails when the app is served under `/rs-react-setup/...`; a relative
   base makes the same build work at any path.
 - **TODO:** Open the pull request into `functional-components` with the live link.
+
+## 2026-12-11 — Deployment moved to the template's Pages workflow
+
+- **Did:** Opened the pull request into `functional-components`. Found that the template ships its
+  own deploy workflow on `main` ("Deploy course modules to Pages"), which publishes a module after
+  every green CI run. The manual `gh-pages` deployment from the previous entry had put Pages into
+  branch mode, so that workflow failed ("Branch main is not allowed to deploy to github-pages").
+  Switched the Pages source to GitHub Actions, re-ran the workflow, removed the manual `gh-pages`
+  branch and reverted `base: './'` — the workflow passes the base path to the build itself. The live
+  link is unchanged and was re-checked in a browser.
+- **Options considered:** Keep the manual `gh-pages` deployment, or use the template's workflow.
+- **Decision & justification:** Proposed by the AI to fix its own earlier step — the template's
+  workflow, because it redeploys on every push and keeps the next modules deployable — and approved
+  by the student ("do it") without a justification of their own.
+- **Concepts explained:** A `workflow_run` workflow runs from the default branch, so the
+  `github-pages` environment must allow `main` to deploy; a branch-mode Pages site only allows its
+  publishing branch.
+- **TODO:** Add a screenshot and the deadline to the pull request description; the student's
+  justifications listed in the wrap-up entry are still owed.
