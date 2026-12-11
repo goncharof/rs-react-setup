@@ -79,3 +79,24 @@
   runs once, so storage is not parsed on every render. Writing to `localStorage` is a side effect, so
   it lives in `useEffect`, not in the render body.
 - **TODO:** `useWeatherSearch`, `useSavedLocations`, components.
+
+## 2026-12-11 — Fetching in `useEffect` and cleanup
+
+- **Did:** Added `src/hooks/useWeatherSearch.ts`. The submit handler only stores _what_ to fetch (a
+  `request` object) and flips the state to `loading`; an effect keyed on that request performs the
+  fetch and writes `success` / `error`. Tests cover the loading → result / error paths, a repeated
+  search, a late response from a superseded search, and unmount.
+- **Options considered:** How an effect cleans up a request that is no longer wanted.
+  `AbortController` — really cancels the request, but an abort must be told apart from a real
+  failure. An `ignore` flag — simpler, but the request still runs to the end and its result is just
+  dropped. Reading: `docs/hooks.md` → _Basic Hooks_ (`useEffect`).
+- **Decision & justification:** Declined by student — handed the choice to the AI. AI's provisional
+  pick: `AbortController`, because it stops the superseded request instead of only hiding its result,
+  and `signal.aborted` doubles as the "ignore" check before every state update. Student's own
+  justification still owed.
+- **Concepts explained:** An effect's cleanup runs before the effect re-runs and on unmount — that is
+  the one place to cancel what the effect started. Without it, a slow first response can arrive after
+  a faster second one and overwrite it (a race condition), or update state on an unmounted component.
+  The effect depends on the `request` object, not on the city text, so typing does not fetch and
+  searching the same city twice still does.
+- **TODO:** Search UI, saved list with per-item refetch, Error Boundary.
