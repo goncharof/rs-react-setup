@@ -38,3 +38,22 @@
   "deferred" promise lets a test hold a response in flight to check the loading state and what
   happens to a stale response.
 - **TODO:** Component, hook and reducer tests; coverage ≥ 80% statements.
+
+## 2026-12-11 — State tool for the saved-locations collection
+
+- **Did:** Added `src/state/savedLocations.ts`: a pure `savedLocationsReducer` (actions `added`,
+  `removed`, `refetch_requested`, `fetch_succeeded`, `fetch_failed`) and `restoreSavedLocations`, which
+  validates data read back from storage. Both are unit-tested without rendering anything.
+- **Options considered:** `useState` — less code, but the add / remove / refetch logic and the per-item
+  status updates end up spread over event handlers and are harder to test in isolation. `useReducer` —
+  every transition lives in one pure function that is easy to unit-test, at the cost of more
+  boilerplate (action types, a `switch`). Reading: `docs/hooks.md` → _Basic Hooks_ (`useState`) and
+  _Advanced Hooks_ (`useReducer`).
+- **Decision & justification:** Declined by student — chose `useReducer` but gave no reason.
+  Justification still owed.
+- **Concepts explained:** A reducer is a pure function `(state, action) => newState`: no fetching, no
+  `Date.now()`, no mutation — which is why it can be tested with plain objects. Returning the _same_
+  array for a no-op action (unknown id, refetch while already loading, a late response) lets React
+  skip the re-render. The lifecycle guard "only a `loading` item accepts a response" makes stale
+  responses harmless.
+- **TODO:** Wire the reducer into the UI with `useReducer`; persistence.
