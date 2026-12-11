@@ -5,7 +5,6 @@ import { SavedLocations } from './SavedLocations';
 import { SearchBar } from './SearchBar';
 import { SearchResult } from './SearchResult';
 
-/** Owns the dashboard's state and hands plain props down to the presentational components. */
 export function Dashboard() {
   const { state: searchState, search } = useWeatherSearch();
   const [locations, dispatch] = useSavedLocations();
@@ -13,7 +12,6 @@ export function Dashboard() {
   const resultHeadingId = useId();
   const savedHeadingId = useId();
 
-  // Derived during render — no extra state to keep in sync with the list.
   const isResultSaved =
     searchState.status === 'success' &&
     locations.some((location) => location.id === searchState.result.id);

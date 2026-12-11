@@ -26,7 +26,6 @@ const AUSTIN: SavedLocation = {
   status: 'success',
 };
 
-/** The list driven by the real reducer — the app's wiring, minus the search and the storage. */
 function SavedList({ initial }: { initial: SavedLocation[] }) {
   const [locations, dispatch] = useReducer(savedLocationsReducer, initial);
   return <SavedLocations locations={locations} dispatch={dispatch} />;

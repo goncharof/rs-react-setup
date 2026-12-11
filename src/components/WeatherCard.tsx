@@ -7,13 +7,11 @@ interface WeatherCardProps {
   name: string;
   units: Units;
   weather?: Weather;
-  /** Status line, error message and action buttons — supplied by whoever renders the card. */
   children?: ReactNode;
 }
 
 const TIME_FORMAT = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
 
-/** Presentational: shows one place and its weather in that place's own units. */
 export function WeatherCard({ name, units, weather, children }: WeatherCardProps) {
   const headingId = useId();
 

@@ -19,10 +19,6 @@ export interface Place extends Coordinates {
   name: string;
 }
 
-/**
- * Every error thrown by this module carries a message that is safe to show to the user,
- * so the UI only has to unwrap it.
- */
 export function toErrorMessage(error: unknown): string {
   return error instanceof Error && error.message !== '' ? error.message : UNKNOWN_ERROR;
 }
@@ -32,7 +28,6 @@ async function requestJson(url: URL, signal?: AbortSignal): Promise<unknown> {
   try {
     response = await fetch(url, { signal });
   } catch (error) {
-    // An aborted request is not a failure — let the caller see the original abort error.
     if (signal?.aborted) {
       throw error;
     }
@@ -53,7 +48,6 @@ async function requestJson(url: URL, signal?: AbortSignal): Promise<unknown> {
   }
 }
 
-/** Resolves a city name to the best-matching place. */
 export async function geocodeCity(city: string, signal?: AbortSignal): Promise<Place> {
   const url = new URL(GEOCODING_URL);
   url.searchParams.set('name', city);
@@ -84,7 +78,6 @@ export async function geocodeCity(city: string, signal?: AbortSignal): Promise<P
   };
 }
 
-/** Fetches the current weather for a point, requesting the temperature in the given units. */
 export async function fetchCurrentWeather(
   { latitude, longitude }: Coordinates,
   units: Units,
@@ -114,7 +107,6 @@ export async function fetchCurrentWeather(
   };
 }
 
-/** City name → place → current weather. */
 export async function searchWeather(
   city: string,
   units: Units,
@@ -124,7 +116,6 @@ export async function searchWeather(
   const weather = await fetchCurrentWeather(place, units, signal);
 
   return {
-    // The same city saved in both unit systems is two separate entries.
     id: `${place.id}:${units}`,
     name: place.name,
     latitude: place.latitude,

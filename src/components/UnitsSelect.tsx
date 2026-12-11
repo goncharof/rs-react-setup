@@ -8,7 +8,6 @@ interface UnitsSelectProps {
   onChange: (units: Units) => void;
 }
 
-/** Controlled metric / imperial picker; the parent owns the selected value. */
 export function UnitsSelect({ value, onChange }: UnitsSelectProps) {
   const id = useId();
 

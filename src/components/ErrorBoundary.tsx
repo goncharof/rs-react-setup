@@ -9,24 +9,17 @@ interface ErrorBoundaryState {
   error: Error | null;
 }
 
-/**
- * The one class component in the app: catching an error thrown while rendering needs
- * `getDerivedStateFromError` / `componentDidCatch`, and those have no hook equivalent.
- */
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = { error: null };
 
-  /** Render phase: switch to the fallback UI. Must stay pure. */
   static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
     return { error: error instanceof Error ? error : new Error(String(error)) };
   }
 
-  /** Commit phase: the place for side effects such as logging. */
   componentDidCatch(error: unknown, info: ErrorInfo): void {
     console.error('ErrorBoundary caught an error:', error, info.componentStack);
   }
 
-  /** Clearing the error re-mounts the children from scratch. */
   handleReset = (): void => {
     this.setState({ error: null });
   };

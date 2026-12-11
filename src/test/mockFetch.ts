@@ -1,7 +1,5 @@
 import { vi } from 'vitest';
 
-/** Shared network doubles for the tests: nothing in the suite talks to the real Open-Meteo API. */
-
 export const BERLIN = {
   id: 2950159,
   name: 'Berlin',
@@ -25,7 +23,6 @@ export function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-/** A promise the test settles by hand — used to hold a response "in flight". */
 export function deferred<T>() {
   let resolve!: (value: T) => void;
   let reject!: (reason: unknown) => void;
@@ -43,7 +40,6 @@ interface Routes {
   forecast?: Route;
 }
 
-/** Like the real `fetch`: rejects with an `AbortError` as soon as the request's signal is aborted. */
 function abortable(reply: Promise<Response>, signal?: AbortSignal | null): Promise<Response> {
   if (!signal) {
     return reply;
@@ -65,7 +61,6 @@ function isGeocoding(url: URL): boolean {
   return url.hostname.startsWith('geocoding');
 }
 
-/** Replaces the global `fetch` with a mock that answers per Open-Meteo endpoint. */
 export function mockFetch(routes: Routes) {
   const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const url = new URL(String(input));
@@ -79,7 +74,6 @@ export function mockFetch(routes: Routes) {
   return fetchMock;
 }
 
-/** The URLs the mock was called with, narrowed to one endpoint. */
 export function requestsTo(
   fetchMock: ReturnType<typeof mockFetch>,
   endpoint: 'geocoding' | 'forecast',

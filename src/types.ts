@@ -1,7 +1,6 @@
 export type Units = 'metric' | 'imperial';
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 
-/** Cached weather reading. The temperature is always stored in Celsius, whatever the display units. */
 export interface Weather {
   tempC: number;
   code: number;
@@ -13,16 +12,12 @@ export interface SavedLocation {
   name: string;
   latitude: number;
   longitude: number;
-  /** Per-location, chosen at search time. */
   units: Units;
-  /** Cached result of the last successful fetch. */
   weather?: Weather;
-  /** Per-item fetch lifecycle. */
   status: Status;
   error?: string;
 }
 
-/** A successful search: a place together with its freshly fetched weather. */
 export interface WeatherResult {
   id: string;
   name: string;

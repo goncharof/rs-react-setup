@@ -9,10 +9,6 @@ export const SAVED_LOCATIONS_KEY = 'weather-dashboard:saved-locations';
 
 const NO_LOCATIONS: SavedLocation[] = [];
 
-/**
- * The saved-locations collection. The reducer owns every state transition; `useLocalStorage`
- * supplies the starting list and receives a copy of each new state, so the list survives a reload.
- */
 export function useSavedLocations(): [SavedLocation[], Dispatch<SavedLocationsAction>] {
   const [stored, setStored] = useLocalStorage(
     SAVED_LOCATIONS_KEY,

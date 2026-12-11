@@ -18,10 +18,6 @@ interface WeatherSearch {
   search: (city: string, units: Units) => void;
 }
 
-/**
- * Runs the city search. The event handler only records *what* to fetch (`request`); the effect does
- * the fetching, so the request is tied to the component's lifecycle and gets cleaned up with it.
- */
 export function useWeatherSearch(): WeatherSearch {
   const [request, setRequest] = useState<SearchRequest | null>(null);
   const [state, setState] = useState<SearchState>({ status: 'idle' });
@@ -46,15 +42,12 @@ export function useWeatherSearch(): WeatherSearch {
       },
     );
 
-    // Runs before the next search and on unmount: the old request is cancelled and, because of the
-    // `aborted` checks above, can never write its (now stale) outcome into state.
     return () => {
       controller.abort();
     };
   }, [request]);
 
   const search = useCallback((city: string, units: Units) => {
-    // A new object every time, so searching the same city again still re-runs the effect.
     setRequest({ city, units });
     setState({ status: 'loading', city });
   }, []);

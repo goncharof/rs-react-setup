@@ -11,7 +11,6 @@ export function App() {
         <p>Search for a city, check its current weather and keep the places you care about.</p>
       </header>
       <main>
-        {/* The page header stays outside, so a crash in the dashboard never blanks the whole page. */}
         <ErrorBoundary>
           <Dashboard />
           <div className="app__footer">

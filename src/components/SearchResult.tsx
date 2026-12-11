@@ -4,12 +4,10 @@ import { WeatherCard } from './WeatherCard';
 
 interface SearchResultProps {
   state: SearchState;
-  /** Whether the shown result is already in the saved list. */
   isSaved: boolean;
   onSave: (result: WeatherResult) => void;
 }
 
-/** The results area: exactly one of hint, loading indicator, error message or weather card. */
 export function SearchResult({ state, isSaved, onSave }: SearchResultProps) {
   if (state.status === 'loading') {
     return (

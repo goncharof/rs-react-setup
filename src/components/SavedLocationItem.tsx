@@ -67,8 +67,6 @@ interface SavedLocationItemProps {
 export function SavedLocationItem({ location, dispatch }: SavedLocationItemProps) {
   const { id, name, latitude, longitude, units, status } = location;
 
-  // The reducer decides *that* this item is loading; the effect makes the request actually happen.
-  // It starts only on the transition into `loading`, so one refetch is exactly one request.
   useEffect(() => {
     if (status !== 'loading') {
       return;
@@ -89,7 +87,6 @@ export function SavedLocationItem({ location, dispatch }: SavedLocationItemProps
       },
     );
 
-    // Removing the item unmounts it, which cancels its request: nothing is dispatched afterwards.
     return () => {
       controller.abort();
     };

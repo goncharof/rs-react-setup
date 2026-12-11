@@ -3,24 +3,20 @@ import type { Units } from '../types';
 const FAHRENHEIT_OFFSET = 32;
 const FAHRENHEIT_RATIO = 9 / 5;
 
-/** Converts a temperature reported in the given units to Celsius (the unit we store). */
 export function toCelsius(value: number, units: Units): number {
   return units === 'imperial' ? (value - FAHRENHEIT_OFFSET) / FAHRENHEIT_RATIO : value;
 }
 
-/** Converts a stored Celsius temperature to the units a location is displayed in. */
 export function fromCelsius(tempC: number, units: Units): number {
   return units === 'imperial' ? tempC * FAHRENHEIT_RATIO + FAHRENHEIT_OFFSET : tempC;
 }
 
-/** "21.4°C" / "70.5°F" — one decimal at most, never "-0". */
 export function formatTemperature(tempC: number, units: Units): string {
   const rounded = Math.round(fromCelsius(tempC, units) * 10) / 10;
   const value = rounded === 0 ? 0 : rounded;
   return `${value}${units === 'imperial' ? '°F' : '°C'}`;
 }
 
-/** WMO weather interpretation codes, as returned by Open-Meteo. */
 const WEATHER_CODES = new Map<number, string>([
   [0, 'Clear sky'],
   [1, 'Mainly clear'],
