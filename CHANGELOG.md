@@ -168,3 +168,20 @@
   `getDerivedStateFromError` runs during render and must be pure; `componentDidCatch` runs after
   commit and is where logging belongs. There is no hook for either, hence the class.
 - **TODO:** Deploy the app and add the live link to the pull request.
+
+## 2026-12-11 — Verification and session wrap-up
+
+- **Did:** Added an inline favicon to `index.html` (the missing `/favicon.ico` was the only console
+  error on load). Checked the production build in a real browser against the live Open-Meteo API:
+  search in both unit systems, save, per-item refresh, remove, an unknown city, reload (the list
+  persists) and the Error Boundary trigger with recovery; the console stays clean until the test
+  error is thrown. `pnpm lint`, `pnpm format`, `pnpm build` pass; `pnpm coverage` reports 99%
+  statements / 93% branches over 89 tests.
+- **Options considered:** None — no design choice in this step.
+- **Decision & justification:** No new decision. Still open from the entries above: the student's own
+  justification is owed for `useReducer` (the student's choice) and for every decision that was
+  delegated to the AI — effect cleanup, the custom-hook boundary, the Error Boundary design, the test
+  strategy and the component split.
+- **Concepts explained:** None new in this step.
+- **TODO:** Deploy the app (GitHub Pages / Netlify / Vercel), push the branch and open the pull
+  request into `functional-components` with the live link.
