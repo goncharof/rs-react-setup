@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
+import { SAVED_LOCATIONS_KEY } from './hooks/useSavedLocations';
 import {
   BERLIN,
   deferred,
@@ -19,6 +20,22 @@ async function searchFor(city: string, units?: string) {
   await user.type(screen.getByRole('searchbox', { name: 'City' }), city);
   await user.click(screen.getByRole('button', { name: 'Search' }));
   return user;
+}
+
+function savedRegion() {
+  return within(screen.getByRole('region', { name: 'Saved locations' }));
+}
+
+async function searchAndSave(city: string, units?: string) {
+  const user = await searchFor(city, units);
+  await user.click(await screen.findByRole('button', { name: 'Save location' }));
+}
+
+function mockBerlin() {
+  mockFetch({
+    geocoding: () => jsonResponse(geocodingBody(BERLIN)),
+    forecast: () => jsonResponse(forecastBody(50, 3)),
+  });
 }
 
 describe('App — layout', () => {
@@ -111,5 +128,57 @@ describe('App — search errors', () => {
 
     expect(await screen.findByRole('article', { name: 'Berlin, Germany' })).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+});
+
+describe('App — saved locations', () => {
+  beforeEach(mockBerlin);
+
+  it('adds the current result to the saved list and marks it as saved', async () => {
+    render(<App />);
+    expect(savedRegion().getByText(/no saved locations yet/iu)).toBeInTheDocument();
+
+    await searchAndSave('Berlin');
+
+    expect(savedRegion().getByRole('article', { name: 'Berlin, Germany' })).toHaveTextContent(
+      '50°C',
+    );
+    expect(screen.getByRole('button', { name: 'Saved' })).toBeDisabled();
+  });
+});
+
+describe('App — persistence', () => {
+  beforeEach(mockBerlin);
+
+  it('keeps the saved locations after a reload', async () => {
+    const { unmount } = render(<App />);
+    await searchAndSave('Berlin');
+    unmount();
+
+    render(<App />);
+
+    expect(savedRegion().getByRole('article', { name: 'Berlin, Germany' })).toHaveTextContent(
+      '50°C',
+    );
+  });
+
+  it('stores each location in the required shape, with the units chosen at search time', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(1_700_000_000_000);
+    render(<App />);
+
+    await searchAndSave('Berlin', 'Imperial (°F)');
+
+    expect(savedRegion().getByText('50°F')).toBeInTheDocument();
+    expect(JSON.parse(window.localStorage.getItem(SAVED_LOCATIONS_KEY) ?? 'null')).toEqual([
+      {
+        id: '2950159:imperial',
+        name: 'Berlin, Germany',
+        latitude: 52.52437,
+        longitude: 13.41053,
+        units: 'imperial',
+        weather: { tempC: expect.closeTo(10, 5), code: 3, fetchedAt: 1_700_000_000_000 },
+        status: 'success',
+      },
+    ]);
   });
 });

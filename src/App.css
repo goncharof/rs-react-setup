@@ -75,9 +75,7 @@ p {
 
 .dashboard {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
   gap: 1rem;
-  align-items: start;
 }
 
 .panel {
@@ -87,10 +85,6 @@ p {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-}
-
-.panel--search {
-  grid-column: 1 / -1;
 }
 
 .panel h2 {
@@ -150,6 +144,10 @@ input {
   background: var(--accent);
   border-color: var(--accent);
   font-weight: 600;
+}
+
+.button--danger {
+  color: var(--danger);
 }
 
 :focus-visible {
@@ -225,4 +223,21 @@ input {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+/* Saved locations */
+
+.saved-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-list__item {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }

@@ -121,3 +121,26 @@
   role and `role="alert"` announces errors to screen readers — and both give the tests stable,
   user-facing queries.
 - **TODO:** Saved list, persistence wiring, Error Boundary.
+
+## 2026-12-11 — Saved locations: list, per-item refetch, persistence
+
+- **Did:** Added `useSavedLocations` (`useReducer(savedLocationsReducer)` seeded from and mirrored to
+  `useLocalStorage`), `SavedLocations` / `SavedLocationItem`, and a "Save location" button on the
+  current result. Each list item runs its own effect: when the reducer marks it `loading`, the item
+  fetches and dispatches `fetch_succeeded` / `fetch_failed`. Tests cover add, remove, refetch
+  (progress, new reading, units, single request), a failed refetch with retry, cancelling on removal,
+  and persistence across a reload.
+- **Options considered:** Where the per-item refetch effect lives — one effect in the parent that
+  walks the whole list and tracks a controller per item, or one effect per list item. How to combine
+  the reducer with persistence — initialise it from storage and write on change inline, or go through
+  the reusable `useLocalStorage` hook.
+- **Decision & justification:** Declined by student — handed the choice to the AI. AI's provisional
+  pick: one effect per item, because each request then shares the lifetime of the component that
+  shows it (removing an item unmounts it and aborts its request, with no bookkeeping); persistence
+  goes through `useLocalStorage`, as Feature 5 requires. Student's own justification still owed.
+- **Concepts explained:** The Refresh button does not fetch; it dispatches `refetch_requested`, the
+  reducer flips the item to `loading`, and the effect reacts to that state — so a double click or a
+  re-render cannot start a second request. `key={location.id}` keeps each item's effect attached to
+  the right location when the list changes. "Is the current result already saved?" is derived during
+  render from the list instead of being stored as extra state.
+- **TODO:** Error Boundary with a test trigger; deploy.
