@@ -57,3 +57,25 @@
   skip the re-render. The lifecycle guard "only a `loading` item accepts a response" makes stale
   responses harmless.
 - **TODO:** Wire the reducer into the UI with `useReducer`; persistence.
+
+## 2026-12-11 — Persistence hook and the custom-hook boundary
+
+- **Did:** Added `src/hooks/useLocalStorage.ts` — a generic, `useState`-like hook that reads its value
+  from `localStorage` on the first render and writes it back in an effect; an optional `restore`
+  callback validates stored data. Tested with `renderHook`.
+- **Options considered:** Which logic becomes a custom hook and which stays inline. Extract only the
+  required `useLocalStorage` (fewer layers, but the component that fetches grows), or also extract the
+  fetch logic into its own hook (thinner components and a hook that can be tested on its own, at the
+  price of one more abstraction). Criteria: is the logic reused, and is it easier to test in
+  isolation? Reading: `docs/hooks.md` → _Custom Hooks_.
+- **Decision & justification:** Declined by student — handed the choice to the AI. AI's provisional
+  pick: three hooks — `useLocalStorage` (generic, reusable, required by the task), `useWeatherSearch`
+  (the search request and its effect, so stale-response handling can be tested without the UI) and a
+  small `useSavedLocations` that joins the reducer with persistence. The per-item refetch effect stays
+  inline in the list item, because it is used in one place and is tied to that component's lifetime.
+  Student's own justification still owed.
+- **Concepts explained:** A custom hook is a function that calls other hooks; it shares stateful
+  _logic_, not state — every caller gets its own copy. The lazy initializer `useState(() => read())`
+  runs once, so storage is not parsed on every render. Writing to `localStorage` is a side effect, so
+  it lives in `useEffect`, not in the render body.
+- **TODO:** `useWeatherSearch`, `useSavedLocations`, components.
