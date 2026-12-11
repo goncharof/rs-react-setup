@@ -185,3 +185,19 @@
 - **Concepts explained:** None new in this step.
 - **TODO:** Deploy the app (GitHub Pages / Netlify / Vercel), push the branch and open the pull
   request into `functional-components` with the live link.
+
+## 2026-12-11 — Deployment
+
+- **Did:** Set `base: './'` in `vite.config.ts` so the build uses relative asset URLs, pushed the
+  working branch, and published the production build to GitHub Pages (branch `gh-pages`, folder
+  `functional-components/`). Live: <https://goncharof.github.io/rs-react-setup/functional-components/>.
+  CI on the working branch is green.
+- **Options considered:** GitHub Pages, Netlify or Vercel. Publishing at the site root, or in a folder
+  per module so that later tasks can be deployed next to this one.
+- **Decision & justification:** Proposed by the AI — GitHub Pages, because the repository is public
+  and no extra account is needed, with a folder per module to leave room for the next tasks — and
+  approved by the student ("do the push and deploy") without a justification of their own.
+- **Concepts explained:** With an absolute base (`/`) the built `index.html` requests `/assets/...`
+  from the domain root, which fails when the app is served under `/rs-react-setup/...`; a relative
+  base makes the same build work at any path.
+- **TODO:** Open the pull request into `functional-components` with the live link.
