@@ -14,7 +14,8 @@
 - **Decision & justification:** Declined by student — handed the choices to the AI ("the rest is at
   your discretion"). AI's provisional picks: Open-Meteo, because it is the suggested API and needs no
   key; request in the selected units, as Feature 3 asks, and convert to Celsius once at the API
-  boundary, because `weather.tempC` is the fixed stored unit. Student's own justification still owed.
+  boundary, because `weather.tempC` is the fixed stored unit.
+  Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
 - **Concepts explained:** `response.json()` is typed `any`, so the client reads it as `unknown` and
   narrows it with `typeof` checks instead of trusting the shape. Every error the API layer throws
   carries a user-readable message, so the UI only has to display it. An aborted request is re-thrown
@@ -33,7 +34,8 @@
 - **Decision & justification:** Declined by student — handed the choice to the AI. AI's provisional
   pick: Vitest mocks, because the app calls two GET endpoints and one small routed double covers them
   without a new dependency; tests assert what the user sees (RTL roles/text + `userEvent`) and test
-  the pure logic (reducer, helpers) directly. Student's own justification still owed.
+  the pure logic (reducer, helpers) directly.
+  Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
 - **Concepts explained:** Stubbing the global `fetch` keeps tests offline and deterministic. A
   "deferred" promise lets a test hold a response in flight to check the loading state and what
   happens to a stale response.
@@ -50,7 +52,7 @@
   boilerplate (action types, a `switch`). Reading: `docs/hooks.md` → _Basic Hooks_ (`useState`) and
   _Advanced Hooks_ (`useReducer`).
 - **Decision & justification:** Declined by student — chose `useReducer` but gave no reason.
-  Justification still owed.
+  Asked again on 2026-12-11; the reply was "agree with everything" — no reason of their own given.
 - **Concepts explained:** A reducer is a pure function `(state, action) => newState`: no fetching, no
   `Date.now()`, no mutation — which is why it can be tested with plain objects. Returning the _same_
   array for a no-op action (unknown id, refetch while already loading, a late response) lets React
@@ -73,7 +75,7 @@
   (the search request and its effect, so stale-response handling can be tested without the UI) and a
   small `useSavedLocations` that joins the reducer with persistence. The per-item refetch effect stays
   inline in the list item, because it is used in one place and is tied to that component's lifetime.
-  Student's own justification still owed.
+  Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
 - **Concepts explained:** A custom hook is a function that calls other hooks; it shares stateful
   _logic_, not state — every caller gets its own copy. The lazy initializer `useState(() => read())`
   runs once, so storage is not parsed on every render. Writing to `localStorage` is a side effect, so
@@ -92,8 +94,8 @@
   dropped. Reading: `docs/hooks.md` → _Basic Hooks_ (`useEffect`).
 - **Decision & justification:** Declined by student — handed the choice to the AI. AI's provisional
   pick: `AbortController`, because it stops the superseded request instead of only hiding its result,
-  and `signal.aborted` doubles as the "ignore" check before every state update. Student's own
-  justification still owed.
+  and `signal.aborted` doubles as the "ignore" check before every state update.
+  Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
 - **Concepts explained:** An effect's cleanup runs before the effect re-runs and on unmount — that is
   the one place to cancel what the effect started. Without it, a slow first response can arrive after
   a faster second one and overwrite it (a race condition), or update state on an unmounted component.
@@ -113,8 +115,8 @@
   value leaves it), or lifted to the parent.
 - **Decision & justification:** Declined by student — handed the choice to the AI. AI's provisional
   pick: a stateful `Dashboard` plus presentational components; the city text and the units stay local
-  to `SearchBar`, because nothing else needs them until the form is submitted. Student's own
-  justification still owed.
+  to `SearchBar`, because nothing else needs them until the form is submitted.
+  Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
 - **Concepts explained:** A controlled input takes its `value` from state and reports edits through
   `onChange`, so React state is the single source of truth. The results area renders exactly one of
   four states, so "loading" and "error" can never show together. `<output>` has the implicit `status`
@@ -137,7 +139,8 @@
 - **Decision & justification:** Declined by student — handed the choice to the AI. AI's provisional
   pick: one effect per item, because each request then shares the lifetime of the component that
   shows it (removing an item unmounts it and aborts its request, with no bookkeeping); persistence
-  goes through `useLocalStorage`, as Feature 5 requires. Student's own justification still owed.
+  goes through `useLocalStorage`, as Feature 5 requires.
+  Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
 - **Concepts explained:** The Refresh button does not fetch; it dispatches `refetch_requested`, the
   reducer flips the item to `loading`, and the effect reacts to that state — so a double click or a
   re-render cannot start a second request. `key={location.id}` keeps each item's effect attached to
@@ -161,7 +164,8 @@
   pick: the boundary wraps the dashboard only, so the header stays visible; recovery is an in-place
   "Try again", which is safe because the saved list is re-read from `localStorage` on re-mount; the
   button sets state and the render throws, because a boundary does not catch errors from event
-  handlers. Student's own justification still owed.
+  handlers.
+  Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
 - **Concepts explained:** Error boundaries catch errors thrown during rendering (and in lifecycle
   methods) of the tree below them — not in event handlers, async code or the boundary itself; that
   is why failed fetches are handled as state (`error` status) and never reach the boundary.
@@ -234,3 +238,16 @@
 - **Concepts explained:** None new in this step.
 - **TODO:** Fill in the deadline in the pull request description; the student's justifications listed
   in the wrap-up entry are still owed.
+
+## 2026-12-11 — Decisions accepted by the student
+
+- **Did:** Asked the student for a one-line justification of each decision — state tool, effect
+  cleanup, custom-hook boundary, Error Boundary design, test strategy. The student replied "agree
+  with everything". The "justification still owed" status lines in the entries above were replaced
+  with that outcome; nothing else in those entries was changed.
+- **Options considered:** Give a reason in the student's own words for each decision, or accept the
+  AI's picks as they are.
+- **Decision & justification:** The student kept `useReducer` and accepted every pick made by the AI.
+  No justification in the student's own words was given for any of them.
+- **Concepts explained:** None in this step.
+- **TODO:** Fill in the deadline in the pull request description.
