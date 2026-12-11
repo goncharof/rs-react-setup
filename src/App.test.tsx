@@ -182,3 +182,40 @@ describe('App — persistence', () => {
     ]);
   });
 });
+
+describe('App — error boundary', () => {
+  it('replaces the dashboard with a fallback when the test button throws, and recovers', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Trigger test error' }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong');
+    expect(screen.queryByRole('searchbox', { name: 'City' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /weather dashboard/iu })).toBeInTheDocument();
+    expect(consoleError).toHaveBeenCalledWith(
+      'ErrorBoundary caught an error:',
+      expect.any(Error),
+      expect.any(String),
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+
+    expect(screen.getByRole('searchbox', { name: 'City' })).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('keeps the saved locations when the dashboard recovers from an error', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    mockBerlin();
+    render(<App />);
+    await searchAndSave('Berlin');
+    const user = userEvent.setup();
+
+    await user.click(screen.getByRole('button', { name: 'Trigger test error' }));
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+
+    expect(savedRegion().getByRole('article', { name: 'Berlin, Germany' })).toBeInTheDocument();
+  });
+});

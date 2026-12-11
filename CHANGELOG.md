@@ -144,3 +144,27 @@
   the right location when the list changes. "Is the current result already saved?" is derived during
   render from the list instead of being stored as extra state.
 - **TODO:** Error Boundary with a test trigger; deploy.
+
+## 2026-12-11 — Error Boundary and the test trigger
+
+- **Did:** Added `ErrorBoundary` (the only class component: `getDerivedStateFromError` switches to
+  the fallback, `componentDidCatch` logs with `console.error`) and `ErrorTrigger`, a "Trigger test
+  error" button. `App` wraps the dashboard and the trigger in the boundary; the page header stays
+  outside. The fallback shows what happened, the error message and a "Try again" button that clears
+  the error and re-mounts the dashboard. Tests cover the fallback, the logging and the recovery.
+- **Options considered:** Where the boundary sits — around the whole app, or only around the
+  dashboard so the page shell survives. How the user recovers — a "Try again" button that resets the
+  boundary, or asking for a page reload. How the test button fails — throwing in the click handler,
+  or setting state so that the next render throws. Reading: `docs/README.md` → the Error Boundary
+  link.
+- **Decision & justification:** Declined by student — handed the choice to the AI. AI's provisional
+  pick: the boundary wraps the dashboard only, so the header stays visible; recovery is an in-place
+  "Try again", which is safe because the saved list is re-read from `localStorage` on re-mount; the
+  button sets state and the render throws, because a boundary does not catch errors from event
+  handlers. Student's own justification still owed.
+- **Concepts explained:** Error boundaries catch errors thrown during rendering (and in lifecycle
+  methods) of the tree below them — not in event handlers, async code or the boundary itself; that
+  is why failed fetches are handled as state (`error` status) and never reach the boundary.
+  `getDerivedStateFromError` runs during render and must be pure; `componentDidCatch` runs after
+  commit and is where logging belongs. There is no hook for either, hence the class.
+- **TODO:** Deploy the app and add the live link to the pull request.
