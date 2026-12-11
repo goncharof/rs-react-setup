@@ -220,3 +220,17 @@
   publishing branch.
 - **TODO:** Add a screenshot and the deadline to the pull request description; the student's
   justifications listed in the wrap-up entry are still owed.
+
+## 2026-12-11 — Review clean-up: comments and the pull request description
+
+- **Did:** Removed the explanatory comments from the source (the reasoning stays in this log). The
+  intentionally empty `catch` in `useLocalStorage` became a small `writeStoredValue` helper, so the
+  linter needs no comment there. Added a screenshot to the pull request description; the image lives
+  on a separate `pr-assets` branch, so it is not part of the diff.
+- **Options considered:** Keep the "why" comments next to the code, or follow the cross-check
+  guidance ("ideally no comments at all") and keep the explanations only in this log.
+- **Decision & justification:** Requested by the student ("do all the points") after the AI pointed
+  out the cross-check guidance; no justification of their own.
+- **Concepts explained:** None new in this step.
+- **TODO:** Fill in the deadline in the pull request description; the student's justifications listed
+  in the wrap-up entry are still owed.
