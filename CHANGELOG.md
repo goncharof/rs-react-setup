@@ -36,6 +36,7 @@
   without a new dependency; tests assert what the user sees (RTL roles/text + `userEvent`) and test
   the pure logic (reducer, helpers) directly.
   Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
+  Justification given by the student on 2026-12-14 — see "Student's justifications" below.
 - **Concepts explained:** Stubbing the global `fetch` keeps tests offline and deterministic. A
   "deferred" promise lets a test hold a response in flight to check the loading state and what
   happens to a stale response.
@@ -53,6 +54,7 @@
   _Advanced Hooks_ (`useReducer`).
 - **Decision & justification:** Declined by student — chose `useReducer` but gave no reason.
   Asked again on 2026-12-11; the reply was "agree with everything" — no reason of their own given.
+  Justification given by the student on 2026-12-14 — see "Student's justifications" below.
 - **Concepts explained:** A reducer is a pure function `(state, action) => newState`: no fetching, no
   `Date.now()`, no mutation — which is why it can be tested with plain objects. Returning the _same_
   array for a no-op action (unknown id, refetch while already loading, a late response) lets React
@@ -76,6 +78,7 @@
   small `useSavedLocations` that joins the reducer with persistence. The per-item refetch effect stays
   inline in the list item, because it is used in one place and is tied to that component's lifetime.
   Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
+  Justification given by the student on 2026-12-14 — see "Student's justifications" below.
 - **Concepts explained:** A custom hook is a function that calls other hooks; it shares stateful
   _logic_, not state — every caller gets its own copy. The lazy initializer `useState(() => read())`
   runs once, so storage is not parsed on every render. Writing to `localStorage` is a side effect, so
@@ -96,6 +99,7 @@
   pick: `AbortController`, because it stops the superseded request instead of only hiding its result,
   and `signal.aborted` doubles as the "ignore" check before every state update.
   Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
+  Justification given by the student on 2026-12-14 — see "Student's justifications" below.
 - **Concepts explained:** An effect's cleanup runs before the effect re-runs and on unmount — that is
   the one place to cancel what the effect started. Without it, a slow first response can arrive after
   a faster second one and overwrite it (a race condition), or update state on an unmounted component.
@@ -166,6 +170,7 @@
   button sets state and the render throws, because a boundary does not catch errors from event
   handlers.
   Accepted by the student on 2026-12-11 ("agree with everything"); no reason of their own given.
+  Justification given by the student on 2026-12-14 — see "Student's justifications" below.
 - **Concepts explained:** Error boundaries catch errors thrown during rendering (and in lifecycle
   methods) of the tree below them — not in event handlers, async code or the boundary itself; that
   is why failed fetches are handled as state (`error` status) and never reach the boundary.
@@ -251,3 +256,33 @@
   No justification in the student's own words was given for any of them.
 - **Concepts explained:** None in this step.
 - **TODO:** Fill in the deadline in the pull request description.
+
+## 2026-12-14 — Student's justifications for the five decisions
+
+- **Did:** No code changes. The student sent a one-line justification for each of the five decisions
+  (written in Russian, translated by the AI). They were given after the implementation was finished
+  and after the AI's picks and reasons were already in this log. The five matching entries above now
+  point here; their earlier wording is kept.
+- **Options considered:** The same pairs as in the entries above: `useState` or `useReducer`; an
+  `ignore` flag or `AbortController`; only the required `useLocalStorage` or three hooks; a boundary
+  around the whole app or around the dashboard, with a page reload or a "Try again" reset; a stubbed
+  `fetch` or MSW.
+- **Decision & justification:** The student's own words (translated):
+  - `useReducer`: "The list has several related actions (add, remove, prevent a duplicate), and it is
+    more convenient to keep all the transitions in one pure function that is easy to test separately."
+  - `AbortController`: "It really aborts the outdated request (on a repeated Search before the
+    response arrives, or when a city is removed while it is being refreshed) instead of just hiding
+    the response, as an `ignore` flag does; the `signal.aborted` check before `setState` keeps a
+    cancelled request from changing the state."
+  - Custom hooks: "I keep all three: the component only renders, while the search and the saved
+    cities are tested in isolation from the UI."
+  - Error Boundary: "Agree: an error in the dashboard must not bring down the header, and 'Try again'
+    resets only the failed part without a page reload."
+  - Network mocks: "`vi.stubGlobal`: there are only a couple of endpoints here, and an extra
+    dependency does not pay off; I would take MSW once the API grows or the mocks are also needed in
+    the browser."
+- **Concepts explained:** The student's first wording for `AbortController` spoke of saving requests
+  "on fast typing" and of ignoring `AbortError` in a `catch`. The AI pointed out that a request is
+  sent only on submit, and that the code checks `signal.aborted` before each state update instead of
+  catching `AbortError`; the student then reworded the justification.
+- **TODO:** None.
