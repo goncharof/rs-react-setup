@@ -189,3 +189,26 @@
   run used a preview server left over from the manual checks, so those were stopped and the suite
   was run again on a fresh build.
 - **TODO:** Commits, push, deployment and the pull request.
+
+## 2026-12-23 — Deployment and pull request
+
+- **Did:** Committed the work as seven commits and pushed `routing_goncharof`. CI passed (checks and
+  the E2E job), and the template's Pages workflow published the build:
+  <https://goncharof.github.io/rs-react-setup/routing/>. Checked the live site in a browser: `/`
+  gets `?page=1`, a direct link to `/character/7?page=2` and a reload open the details, Close
+  returns to the list, an unknown path shows the 404 page, About opens; the Task 1 deployment is
+  still served. Opened pull request #2 into `routing` with the task link, a screenshot (kept on
+  the `pr-assets` branch, outside the diff), the live link and the self-check.
+- **Options considered:** Hosting — GitHub Pages through the template's workflow (as in Task 1),
+  Netlify or Vercel.
+- **Decision & justification:** The AI kept the Task 1 setup. The student approved the commits, the
+  push and the pull request on 2026-12-23 ("go ahead, in line with the assignment") without a
+  reason of their own.
+- **Concepts explained:** GitHub Pages has no rewrite rules: for a path it does not know it serves
+  the site's `404.html`. The workflow copies the routing build's `index.html` there, so the app
+  starts on any nested URL and the router then matches the real path (the HTTP status of that
+  first response is still 404). The build gets `--base=/rs-react-setup/routing/`, and the router
+  gets the same value as its `basename` from `import.meta.env.BASE_URL`.
+- **TODO:** Fill in the deadline in the pull request description. Still owed by the student: a
+  one-line reason in their own words for the router, the mode, the URL schema and the E2E
+  structure — all four were recommended by the AI and accepted without one.
