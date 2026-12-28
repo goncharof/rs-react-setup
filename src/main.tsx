@@ -14,7 +14,9 @@
  */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { HashRouter } from 'react-router';
 import { App } from './App.tsx';
+import { ThemeProvider } from './theme/ThemeProvider.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -23,6 +25,10 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ThemeProvider>
+      <HashRouter>
+        <App />
+      </HashRouter>
+    </ThemeProvider>
   </StrictMode>,
 );
