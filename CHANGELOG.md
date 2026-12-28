@@ -254,3 +254,22 @@
 - **Concepts explained:** None.
 - **TODO:** Commits, push, the pull request into `state-management` and the deployment link wait
   for the student's go-ahead. Deadline: 2026-12-28 23:58.
+
+## 2026-12-28 — Deployment and pull request
+
+- **Did:** Committed the work as six commits and pushed `state-management_goncharof` on 2026-12-28
+  at 11:09 (WET), before the deadline (23:58). CI passed (checks and the E2E job) and the
+  template's Pages workflow published the build:
+  <https://goncharof.github.io/rs-react-setup/state-management/>. Checked the live site in headless
+  Chromium: 12 products load, adding to the cart updates the summary, the cart page shows the lines
+  and the totals, a quantity changed there shows in the catalog, the cart and the dark theme
+  survive a reload on `#/cart`, and the console stays clean. The Task 1 and Task 2 deployments are
+  still served. Opened pull request #3 into `state-management` with the task link, a screenshot
+  (kept on the `pr-assets` branch, outside the diff), the live link and the self-check.
+- **Options considered:** Hosting — GitHub Pages through the template's workflow, as in Tasks 1
+  and 2.
+- **Decision & justification:** The AI kept the earlier setup. The student approved the commits,
+  the push, the screenshot upload and the pull request on 2026-12-28 ("yes, go ahead, the deadline
+  is today").
+- **Concepts explained:** None.
+- **TODO:** The student's confirmation of the hash URLs.
