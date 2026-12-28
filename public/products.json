@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "title": "Canvas Backpack",
+    "category": "Bags",
+    "description": "A 20-litre everyday backpack with a padded laptop sleeve.",
+    "priceCents": 4990,
+    "emoji": "🎒"
+  },
+  {
+    "id": 2,
+    "title": "Trail Running Shoes",
+    "category": "Footwear",
+    "description": "Lightweight shoes with a grippy sole for uneven paths.",
+    "priceCents": 8950,
+    "emoji": "👟"
+  },
+  {
+    "id": 3,
+    "title": "Ceramic Coffee Mug",
+    "category": "Kitchen",
+    "description": "A 350 ml glazed mug that keeps its heat.",
+    "priceCents": 1250,
+    "emoji": "☕"
+  },
+  {
+    "id": 4,
+    "title": "Wireless Headphones",
+    "category": "Electronics",
+    "description": "Over-ear headphones with 30 hours of battery life.",
+    "priceCents": 12900,
+    "emoji": "🎧"
+  },
+  {
+    "id": 5,
+    "title": "Desk Lamp",
+    "category": "Home",
+    "description": "A dimmable LED lamp with an adjustable arm.",
+    "priceCents": 3499,
+    "emoji": "💡"
+  },
+  {
+    "id": 6,
+    "title": "Cotton T-Shirt",
+    "category": "Clothing",
+    "description": "A plain crew-neck tee made of organic cotton.",
+    "priceCents": 1599,
+    "emoji": "👕"
+  },
+  {
+    "id": 7,
+    "title": "Insulated Water Bottle",
+    "category": "Kitchen",
+    "description": "A 750 ml steel bottle that keeps drinks cold for a day.",
+    "priceCents": 2200,
+    "emoji": "🥤"
+  },
+  {
+    "id": 8,
+    "title": "Mechanical Keyboard",
+    "category": "Electronics",
+    "description": "A compact keyboard with tactile switches.",
+    "priceCents": 7450,
+    "emoji": "⌨️"
+  },
+  {
+    "id": 9,
+    "title": "Wool Beanie",
+    "category": "Clothing",
+    "description": "A warm ribbed hat knitted from merino wool.",
+    "priceCents": 1800,
+    "emoji": "🧢"
+  },
+  {
+    "id": 10,
+    "title": "Paper Notebook",
+    "category": "Stationery",
+    "description": "A dotted A5 notebook with 120 pages.",
+    "priceCents": 650,
+    "emoji": "📓"
+  },
+  {
+    "id": 11,
+    "title": "Sunglasses",
+    "category": "Accessories",
+    "description": "Polarised lenses in a light matte frame.",
+    "priceCents": 3900,
+    "emoji": "🕶️"
+  },
+  {
+    "id": 12,
+    "title": "Potted Fern",
+    "category": "Home",
+    "description": "An easy-care houseplant in a clay pot.",
+    "priceCents": 2750,
+    "emoji": "🪴"
+  }
+]
